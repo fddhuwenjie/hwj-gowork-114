@@ -127,7 +127,7 @@ func (r *JobRepo) HasPendingOfType(ctx context.Context, jobType string) (bool, e
 
 // JobFilter 列表过滤。
 type JobFilter struct {
-	Status string
+	Status  string
 	JobType string
 }
 

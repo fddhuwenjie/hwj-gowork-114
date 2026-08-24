@@ -4,18 +4,18 @@ import "time"
 
 // MonitorPoint 为施工现场监测点。
 type MonitorPoint struct {
-	ID           int64             `json:"id"`
-	Code         string            `json:"code"`
-	ProjectID    int64             `json:"project_id"`
-	SegmentID    int64             `json:"segment_id"`
-	PointType    string            `json:"point_type"`
-	LocationDesc string            `json:"location_desc"`
-	Status       MonitorPointStatus `json:"status"`
-	EffectiveFrom time.Time        `json:"effective_from"`
-	EffectiveTo  time.Time         `json:"effective_to"`
-	Version      int64             `json:"version"`
-	CreatedAt    time.Time         `json:"created_at"`
-	UpdatedAt    time.Time         `json:"updated_at"`
+	ID            int64              `json:"id"`
+	Code          string             `json:"code"`
+	ProjectID     int64              `json:"project_id"`
+	SegmentID     int64              `json:"segment_id"`
+	PointType     string             `json:"point_type"`
+	LocationDesc  string             `json:"location_desc"`
+	Status        MonitorPointStatus `json:"status"`
+	EffectiveFrom time.Time          `json:"effective_from"`
+	EffectiveTo   time.Time          `json:"effective_to"`
+	Version       int64              `json:"version"`
+	CreatedAt     time.Time          `json:"created_at"`
+	UpdatedAt     time.Time          `json:"updated_at"`
 }
 
 // Validate 校验监测点必填字段与生效区间。

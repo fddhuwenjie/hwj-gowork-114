@@ -29,10 +29,10 @@ func (e *APIError) WithDetails(d interface{}) *APIError {
 }
 
 // 常用错误构造。
-func BadRequest(msg string) *APIError  { return NewError(http.StatusBadRequest, "VALIDATION", msg) }
-func NotFound(msg string) *APIError    { return NewError(http.StatusNotFound, "NOT_FOUND", msg) }
-func Conflict(msg string) *APIError    { return NewError(http.StatusConflict, "CONFLICT", msg) }
-func Internal(msg string) *APIError    { return NewError(http.StatusInternalServerError, "INTERNAL", msg) }
+func BadRequest(msg string) *APIError { return NewError(http.StatusBadRequest, "VALIDATION", msg) }
+func NotFound(msg string) *APIError   { return NewError(http.StatusNotFound, "NOT_FOUND", msg) }
+func Conflict(msg string) *APIError   { return NewError(http.StatusConflict, "CONFLICT", msg) }
+func Internal(msg string) *APIError   { return NewError(http.StatusInternalServerError, "INTERNAL", msg) }
 
 // MapError 将领域错误映射为 HTTP 错误；无法识别时按 500 处理。
 func MapError(err error) *APIError {

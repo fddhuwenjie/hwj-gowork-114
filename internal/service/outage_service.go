@@ -20,13 +20,13 @@ func NewOutageService(env *Env) *OutageService { return &OutageService{env: env}
 
 // ConflictInfo 为冲突明细。
 type ConflictInfo struct {
-	WindowID   int64  `json:"window_id"`
-	ProjectID  int64  `json:"project_id"`
-	SegmentID  int64  `json:"segment_id"`
-	Status     string `json:"status"`
-	Start      string `json:"planned_start"`
-	End        string `json:"planned_end"`
-	Relation   string `json:"relation"` // same_segment / adjacent_segment
+	WindowID  int64  `json:"window_id"`
+	ProjectID int64  `json:"project_id"`
+	SegmentID int64  `json:"segment_id"`
+	Status    string `json:"status"`
+	Start     string `json:"planned_start"`
+	End       string `json:"planned_end"`
+	Relation  string `json:"relation"` // same_segment / adjacent_segment
 }
 
 // Create 计划停气窗口：
@@ -115,6 +115,7 @@ func (s *OutageService) findConflicts(ctx context.Context, q store.Querier, segm
 func (s *OutageService) conflictsFor(ctx context.Context, tx *sql.Tx, w *domain.OutageWindow) ([]ConflictInfo, error) {
 	return s.findConflicts(ctx, tx, w.SegmentID, w.PlannedStart, w.PlannedEnd, w.ID)
 }
+
 // Get 查询窗口。
 func (s *OutageService) Get(ctx context.Context, id int64) (*domain.OutageWindow, error) {
 	return repository.NewOutageRepo(s.env.DB).GetByID(ctx, id)

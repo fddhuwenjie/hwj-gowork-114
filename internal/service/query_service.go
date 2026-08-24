@@ -19,10 +19,10 @@ func NewQueryService(env *Env) *QueryService { return &QueryService{env: env} }
 
 // ImpactConflictReport 为施工影响冲突查询结果。
 type ImpactConflictReport struct {
-	ProjectID          int64                   `json:"project_id"`
-	SharedSegmentIDs   []int64                 `json:"shared_segment_ids"`
-	ConflictingProjects []ConflictingProject   `json:"conflicting_projects"`
-	WindowConflicts    []ConflictInfo          `json:"window_conflicts"`
+	ProjectID           int64                `json:"project_id"`
+	SharedSegmentIDs    []int64              `json:"shared_segment_ids"`
+	ConflictingProjects []ConflictingProject `json:"conflicting_projects"`
+	WindowConflicts     []ConflictInfo       `json:"window_conflicts"`
 }
 
 // ConflictingProject 为与本项目共享影响管段的其他项目。
@@ -124,10 +124,10 @@ func (s *QueryService) GasTrend(ctx context.Context, pointID int64, from, to tim
 
 // ProtectionGap 为单个项目的保护措施缺口。
 type ProtectionGap struct {
-	ProjectID      int64                      `json:"project_id"`
-	ProjectCode    string                     `json:"project_code"`
-	ProjectStatus  string                     `json:"project_status"`
-	MissingMeasures []*domain.ProjectMeasure  `json:"missing_measures"`
+	ProjectID       int64                    `json:"project_id"`
+	ProjectCode     string                   `json:"project_code"`
+	ProjectStatus   string                   `json:"project_status"`
+	MissingMeasures []*domain.ProjectMeasure `json:"missing_measures"`
 }
 
 // ProtectionGaps 查询保护措施缺口；projectID 为 0 时扫描全部进行中项目。
@@ -172,10 +172,10 @@ func (s *QueryService) ProtectionGaps(ctx context.Context, projectID int64) ([]P
 
 // PendingPressureReport 为待试压区段查询结果。
 type PendingPressureReport struct {
-	ProjectID          int64   `json:"project_id"`
-	ProjectCode        string  `json:"project_code"`
-	DamagedSegmentIDs  []int64 `json:"damaged_segment_ids"`
-	PendingSegmentIDs  []int64 `json:"pending_segment_ids"`
+	ProjectID         int64   `json:"project_id"`
+	ProjectCode       string  `json:"project_code"`
+	DamagedSegmentIDs []int64 `json:"damaged_segment_ids"`
+	PendingSegmentIDs []int64 `json:"pending_segment_ids"`
 }
 
 // PendingPressureSegments 查询待试压区段；projectID 为 0 时扫描全部进行中项目。

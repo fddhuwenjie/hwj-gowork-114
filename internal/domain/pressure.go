@@ -4,22 +4,22 @@ import "time"
 
 // PressureTest 为试压记录。
 type PressureTest struct {
-	ID              int64             `json:"id"`
-	ProjectID       int64             `json:"project_id"`
-	SegmentIDs      []int64           `json:"segment_ids"`
-	TestPressureMPa float64           `json:"test_pressure_mpa"`
-	DurationMin     int               `json:"duration_min"`
-	Medium          string            `json:"medium"`
-	Result          string            `json:"result"` // pass / fail
-	TestedBy        string            `json:"tested_by"`
-	TestedAt        time.Time         `json:"tested_at"`
+	ID              int64              `json:"id"`
+	ProjectID       int64              `json:"project_id"`
+	SegmentIDs      []int64            `json:"segment_ids"`
+	TestPressureMPa float64            `json:"test_pressure_mpa"`
+	DurationMin     int                `json:"duration_min"`
+	Medium          string             `json:"medium"`
+	Result          string             `json:"result"` // pass / fail
+	TestedBy        string             `json:"tested_by"`
+	TestedAt        time.Time          `json:"tested_at"`
 	Status          PressureTestStatus `json:"status"`
-	ReviewedBy      string            `json:"reviewed_by,omitempty"`
-	ReviewedAt      *time.Time        `json:"reviewed_at,omitempty"`
-	ReviewNote      string            `json:"review_note,omitempty"`
-	Version         int64             `json:"version"`
-	CreatedAt       time.Time         `json:"created_at"`
-	UpdatedAt       time.Time         `json:"updated_at"`
+	ReviewedBy      string             `json:"reviewed_by,omitempty"`
+	ReviewedAt      *time.Time         `json:"reviewed_at,omitempty"`
+	ReviewNote      string             `json:"review_note,omitempty"`
+	Version         int64              `json:"version"`
+	CreatedAt       time.Time          `json:"created_at"`
+	UpdatedAt       time.Time          `json:"updated_at"`
 }
 
 // Validate 校验试压记录。

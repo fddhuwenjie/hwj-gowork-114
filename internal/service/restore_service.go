@@ -30,7 +30,7 @@ func (s *RestoreService) CheckPreconditions(ctx context.Context, q store.Querier
 	// 1. 项目处于复气复核阶段
 	items = append(items, domain.PrecondItem{
 		Key: "project_status", Name: "项目处于复气复核阶段",
-		Pass: p.Status == domain.ProjectRestoreReview,
+		Pass:   p.Status == domain.ProjectRestoreReview,
 		Detail: fmt.Sprintf("当前状态: %s", p.Status),
 	})
 
@@ -41,7 +41,7 @@ func (s *RestoreService) CheckPreconditions(ctx context.Context, q store.Querier
 	}
 	items = append(items, domain.PrecondItem{
 		Key: "no_open_incidents", Name: "无未闭环异常事件",
-		Pass: len(openIncidents) == 0,
+		Pass:   len(openIncidents) == 0,
 		Detail: fmt.Sprintf("未闭环异常: %d 起", len(openIncidents)),
 	})
 
@@ -61,7 +61,7 @@ func (s *RestoreService) CheckPreconditions(ctx context.Context, q store.Querier
 	pending := domain.PendingPressureSegments(damaged, dtests)
 	items = append(items, domain.PrecondItem{
 		Key: "pressure_coverage", Name: "受损区段试压覆盖并复核通过",
-		Pass: len(pending) == 0,
+		Pass:   len(pending) == 0,
 		Detail: fmt.Sprintf("受损区段 %d 个，待试压 %d 个", len(damaged), len(pending)),
 	})
 
@@ -90,7 +90,7 @@ func (s *RestoreService) CheckPreconditions(ctx context.Context, q store.Querier
 	}
 	items = append(items, domain.PrecondItem{
 		Key: "protection_measures", Name: "必需保护措施全部完成",
-		Pass: missing == 0,
+		Pass:   missing == 0,
 		Detail: fmt.Sprintf("措施 %d 项，未完成 %d 项", len(measures), missing),
 	})
 
@@ -110,7 +110,7 @@ func (s *RestoreService) CheckPreconditions(ctx context.Context, q store.Querier
 	}
 	items = append(items, domain.PrecondItem{
 		Key: "no_open_gas_alarm", Name: "无未冲销的气体报警",
-		Pass: openAlarms == 0,
+		Pass:   openAlarms == 0,
 		Detail: fmt.Sprintf("未冲销报警: %d 条", openAlarms),
 	})
 

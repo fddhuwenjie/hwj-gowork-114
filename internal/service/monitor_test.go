@@ -232,12 +232,12 @@ func TestGasTrend(t *testing.T) {
 	base := f.clk.Now()
 
 	readings := []struct {
-		ppm     float64
-		offset  time.Duration
-		idem    string
+		ppm    float64
+		offset time.Duration
+		idem   string
 	}{
 		{50, 0, "tr-1"},
-		{600, time.Minute, "tr-2"},   // 报警
+		{600, time.Minute, "tr-2"},     // 报警
 		{700, 2 * time.Minute, "tr-3"}, // 报警（未冲销）
 		{20, 3 * time.Minute, "tr-4"},  // 正常 → 冲销前两条
 		{800, 4 * time.Minute, "tr-5"}, // 报警（未冲销，最新）

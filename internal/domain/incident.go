@@ -4,22 +4,22 @@ import "time"
 
 // Incident 为异常事件。
 type Incident struct {
-	ID            int64          `json:"id"`
-	ProjectID     int64          `json:"project_id"`
-	MonitorPointID *int64        `json:"monitor_point_id,omitempty"`
-	SegmentID     *int64         `json:"segment_id,omitempty"`
-	IncidentType  IncidentType   `json:"incident_type"`
-	Level         IncidentLevel  `json:"level"`
-	Status        IncidentStatus `json:"status"`
-	Description   string         `json:"description"`
-	OccurredAt    time.Time      `json:"occurred_at"`
-	Escalated     bool           `json:"escalated"`
-	ResolvedBy    string         `json:"resolved_by,omitempty"`
-	ResolvedAt    *time.Time     `json:"resolved_at,omitempty"`
-	Resolution    string         `json:"resolution,omitempty"`
-	Version       int64          `json:"version"`
-	CreatedAt     time.Time      `json:"created_at"`
-	UpdatedAt     time.Time      `json:"updated_at"`
+	ID             int64          `json:"id"`
+	ProjectID      int64          `json:"project_id"`
+	MonitorPointID *int64         `json:"monitor_point_id,omitempty"`
+	SegmentID      *int64         `json:"segment_id,omitempty"`
+	IncidentType   IncidentType   `json:"incident_type"`
+	Level          IncidentLevel  `json:"level"`
+	Status         IncidentStatus `json:"status"`
+	Description    string         `json:"description"`
+	OccurredAt     time.Time      `json:"occurred_at"`
+	Escalated      bool           `json:"escalated"`
+	ResolvedBy     string         `json:"resolved_by,omitempty"`
+	ResolvedAt     *time.Time     `json:"resolved_at,omitempty"`
+	Resolution     string         `json:"resolution,omitempty"`
+	Version        int64          `json:"version"`
+	CreatedAt      time.Time      `json:"created_at"`
+	UpdatedAt      time.Time      `json:"updated_at"`
 }
 
 // Validate 校验异常事件。
