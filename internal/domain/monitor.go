@@ -35,9 +35,9 @@ func (m *MonitorPoint) Validate() error {
 	return nil
 }
 
-// CoversProject 校验监测点生效区间是否覆盖施工全过程。
+// CoversProject 校验监测点生效区间是否覆盖施工全过程（生效区间 ⊇ 施工工期，端点包含在内）。
 func (m *MonitorPoint) CoversProject(p *Project) bool {
-	return m.EffectiveFrom.Before(p.StartAt) && m.EffectiveTo.After(p.EndAt)
+	return !m.EffectiveFrom.After(p.StartAt) && !m.EffectiveTo.Before(p.EndAt)
 }
 
 // EffectiveAt 判断监测点在给定时刻是否处于生效区间。

@@ -185,6 +185,45 @@ func TestMonitorPointCoverage(t *testing.T) {
 	must(t, monitor.CreatePoint(ctx, good, testActor))
 }
 
+// TestMonitorPointBoundaryEndpoints 监测点生效区间的首尾时刻恰好等于工期端点时应包含在内。
+// 业务要求：工期端点应包含在内（生效区间 ⊇ 施工工期）。
+func TestMonitorPointBoundaryEndpoints(t *testing.T) {
+	f := setupBase(t)
+	ctx := testCtx()
+	f.toApproved(t)
+	monitor := NewMonitorService(f.env)
+
+	// 首尾时刻恰好等于工期起止：应通过
+	exact := &domain.MonitorPoint{
+		Code: "MP-EXACT", ProjectID: f.project.ID, SegmentID: f.segment.ID, PointType: "gas",
+		EffectiveFrom: f.project.StartAt,
+		EffectiveTo:   f.project.EndAt,
+	}
+	if err := monitor.CreatePoint(ctx, exact, testActor); err != nil {
+		t.Fatalf("生效区间首尾等于工期端点应被接受，实际拒绝: %v", err)
+	}
+
+	// 起点等于工期开工、终点晚于完工：应通过
+	startAligned := &domain.MonitorPoint{
+		Code: "MP-START", ProjectID: f.project.ID, SegmentID: f.segment.ID, PointType: "gas",
+		EffectiveFrom: f.project.StartAt,
+		EffectiveTo:   f.project.EndAt.Add(time.Hour),
+	}
+	if err := monitor.CreatePoint(ctx, startAligned, testActor); err != nil {
+		t.Fatalf("生效起点等于工期开工应被接受，实际拒绝: %v", err)
+	}
+
+	// 起点早于工期开工、终点等于完工：应通过
+	endAligned := &domain.MonitorPoint{
+		Code: "MP-END", ProjectID: f.project.ID, SegmentID: f.segment.ID, PointType: "gas",
+		EffectiveFrom: f.project.StartAt.Add(-time.Hour),
+		EffectiveTo:   f.project.EndAt,
+	}
+	if err := monitor.CreatePoint(ctx, endAligned, testActor); err != nil {
+		t.Fatalf("生效终点等于工期完工应被接受，实际拒绝: %v", err)
+	}
+}
+
 // TestExcavationRequiresActiveMonitors 开挖确认时监测点必须全部有效。
 func TestExcavationRequiresActiveMonitors(t *testing.T) {
 	f := setupBase(t)
