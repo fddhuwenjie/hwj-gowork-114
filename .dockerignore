@@ -1,0 +1,16 @@
+# 版本控制与构建产物
+.git
+bin/
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
+
+# 临时文件
+*.log
+*.tmp

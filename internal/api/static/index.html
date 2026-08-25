@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城市燃气管网第三方施工保护与恢复供气服务</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>城市燃气管网第三方施工保护与恢复供气服务</h1>
+  <span id="health" class="badge badge-gray">检查中…</span>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="approval">施工审批</button>
+  <button class="tab" data-view="outage">停气窗口</button>
+  <button class="tab" data-view="monitor">监测异常</button>
+  <button class="tab" data-view="restore">复气风险查询</button>
+</nav>
+
+<main>
+  <!-- 施工审批视图 -->
+  <section id="view-approval" class="view active">
+    <div class="panel">
+      <h2>施工项目列表</h2>
+      <div class="toolbar">
+        <select id="approval-status">
+          <option value="">全部状态</option>
+          <option value="draft">草稿</option>
+          <option value="filed">已备案</option>
+          <option value="approved">已审批</option>
+          <option value="briefed">已交底</option>
+          <option value="excavating">开挖中</option>
+          <option value="restore_review">复气复核</option>
+          <option value="restored">已复气</option>
+        </select>
+        <button id="approval-refresh" class="btn">刷新</button>
+      </div>
+      <table id="project-table">
+        <thead>
+          <tr><th>ID</th><th>编号</th><th>名称</th><th>施工方</th><th>风险</th><th>状态</th><th>工期</th><th>操作</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>项目详情 / 审批</h2>
+      <div id="project-detail" class="detail">请选择左侧项目。</div>
+    </div>
+  </section>
+
+  <!-- 停气窗口视图 -->
+  <section id="view-outage" class="view">
+    <div class="panel">
+      <h2>停气窗口</h2>
+      <div class="toolbar">
+        <input id="outage-project-id" type="number" placeholder="项目 ID">
+        <button id="outage-refresh" class="btn">查询</button>
+      </div>
+      <form id="outage-form" class="form">
+        <h3>新建停气窗口</h3>
+        <label>项目 ID <input name="project_id" type="number" required></label>
+        <label>管段 ID <input name="segment_id" type="number" required></label>
+        <label>开始时间 <input name="planned_start" type="datetime-local" required></label>
+        <label>结束时间 <input name="planned_end" type="datetime-local" required></label>
+        <button class="btn btn-primary" type="submit">提交计划</button>
+      </form>
+      <table id="outage-table">
+        <thead><tr><th>ID</th><th>项目</th><th>管段</th><th>计划窗口</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 监测异常视图 -->
+  <section id="view-monitor" class="view">
+    <div class="panel">
+      <h2>气体检测上报</h2>
+      <form id="reading-form" class="form">
+        <label>监测点 ID <input name="point_id" type="number" required></label>
+        <label>浓度 ppm <input name="gas_ppm" type="number" step="0.1" required></label>
+        <label>氧含量 % <input name="oxygen_pct" type="number" step="0.1" value="20.9"></label>
+        <label>测量时间 <input name="measured_at" type="datetime-local" required></label>
+        <label>幂等键 <input name="idem_key" type="text" placeholder="可选"></label>
+        <button class="btn btn-primary" type="submit">上报</button>
+      </form>
+      <div id="reading-result" class="detail"></div>
+    </div>
+    <div class="panel">
+      <h2>异常事件</h2>
+      <div class="toolbar">
+        <input id="incident-project-id" type="number" placeholder="项目 ID">
+        <select id="incident-status">
+          <option value="">全部状态</option>
+          <option value="open">待处理</option>
+          <option value="processing">处理中</option>
+          <option value="resolved">已解决</option>
+          <option value="closed">已关闭</option>
+        </select>
+        <button id="incident-refresh" class="btn">查询</button>
+      </div>
+      <table id="incident-table">
+        <thead><tr><th>ID</th><th>项目</th><th>类型</th><th>等级</th><th>状态</th><th>描述</th><th>操作</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 复气风险查询视图 -->
+  <section id="view-restore" class="view">
+    <div class="panel">
+      <h2>复气前置条件</h2>
+      <div class="toolbar">
+        <input id="precond-project-id" type="number" placeholder="项目 ID">
+        <button id="precond-refresh" class="btn">检查</button>
+      </div>
+      <div id="precond-result" class="detail"></div>
+    </div>
+    <div class="panel">
+      <h2>保护措施缺口</h2>
+      <button id="gaps-refresh" class="btn">扫描全部项目</button>
+      <div id="gaps-result" class="detail"></div>
+    </div>
+    <div class="panel">
+      <h2>待试压区段</h2>
+      <button id="pending-pressure-refresh" class="btn">扫描全部项目</button>
+      <div id="pending-pressure-result" class="detail"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
