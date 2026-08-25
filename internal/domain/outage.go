@@ -29,9 +29,13 @@ func (w *OutageWindow) Validate() error {
 	return nil
 }
 
-// Overlaps 判断两个时间区间是否重叠。
+// Overlaps 判断两个时间区间是否真正重叠（端点相接不算重叠，可连续承接）。
+// 与停气窗口冲突检测语义一致：仅当两区间存在严格正长度的交集时才算重叠；
+// 即一个区间的开始严格早于另一个区间的结束，且反之亦然。
+// 这样首尾相接（一个窗口结束时刻等于另一个窗口开始时刻）的连续停气计划
+// 不被视为冲突，符合"时间端点相接应可连续"的业务要求。
 func Overlaps(aStart, aEnd, bStart, bEnd time.Time) bool {
-	return !aStart.After(bEnd) && !bStart.After(aEnd)
+	return aStart.Before(bEnd) && bStart.Before(aEnd)
 }
 
 // CanTransit 校验停气窗口状态流转。
