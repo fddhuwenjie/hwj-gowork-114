@@ -87,6 +87,67 @@ func TestPressureCoverageRequired(t *testing.T) {
 	}
 }
 
+// TestPressurePendingNotCountedAsCoverage 未复核的试压记录不得覆盖缺口。
+// 业务要求：缺口仅由已复核通过的试压覆盖。登记一条覆盖受损管段、result=pass 但尚未复核的
+// 试压记录后，待试压缺口仍应包含受损管段，复气前置的试压覆盖项仍应不通过。
+func TestPressurePendingNotCountedAsCoverage(t *testing.T) {
+	f := setupBase(t)
+	ctx := testCtx()
+	f.toTesting(t)
+	pressureSvc := NewPressureService(f.env)
+	restoreSvc := NewRestoreService(f.env)
+	query := NewQueryService(f.env)
+
+	// 登记覆盖受损管段、result=pass 的试压记录，但不复核
+	pt := &domain.PressureTest{
+		ProjectID: f.project.ID, SegmentIDs: []int64{f.segment.ID},
+		TestPressureMPa: 0.6, DurationMin: 30, Result: "pass",
+		TestedBy: "甲", TestedAt: f.clk.Now(),
+	}
+	must(t, pressureSvc.Create(ctx, pt, testActor))
+	got, err := pressureSvc.Get(ctx, pt.ID)
+	must(t, err)
+	if got.Status != domain.PressurePending {
+		t.Fatalf("新登记试压应处于待复核: %s", got.Status)
+	}
+
+	// 1. 待试压缺口仍应包含受损管段（缺口仅由已复核通过的试压覆盖）
+	pending, err := query.PendingPressureSegments(ctx, f.project.ID)
+	must(t, err)
+	if len(pending) != 1 || len(pending[0].PendingSegmentIDs) != 1 ||
+		pending[0].PendingSegmentIDs[0] != f.segment.ID {
+		t.Fatalf("未复核试压不应覆盖缺口，待试压区段应仍含受损管段: %+v", pending)
+	}
+
+	// 2. 复气前置条件中"试压覆盖并复核通过"项应不通过
+	items, err := restoreSvc.CheckPreconditions(ctx, f.env.DB, f.project.ID)
+	must(t, err)
+	var cov *domain.PrecondItem
+	for i := range items {
+		if items[i].Key == "pressure_coverage" {
+			cov = &items[i]
+		}
+	}
+	if cov == nil {
+		t.Fatalf("前置条件缺少试压覆盖项")
+	}
+	if cov.Pass {
+		t.Fatalf("未复核试压不得通过复气前置试压覆盖项: %+v", cov)
+	}
+
+	// 3. 复核通过后，缺口应被覆盖
+	advanced, err := pressureSvc.Review(ctx, pt.ID, pt.Version, true, "复核通过", "乙")
+	must(t, err)
+	if !advanced {
+		t.Fatalf("覆盖受损管段且复核通过后应推进项目")
+	}
+	pending2, err := query.PendingPressureSegments(ctx, f.project.ID)
+	must(t, err)
+	if len(pending2) != 0 {
+		t.Fatalf("复核通过后应无待试压缺口: %+v", pending2)
+	}
+}
+
 // TestPressureFailCannotPassReview 试压结果为 fail 的记录不能复核通过。
 func TestPressureFailCannotPassReview(t *testing.T) {
 	f := setupBase(t)

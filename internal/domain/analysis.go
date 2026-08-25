@@ -113,10 +113,13 @@ func AnalyzeGasTrend(pointID int64, from, to time.Time, readings []GasReading) G
 }
 
 // PendingPressureSegments 计算待试压管段：受损管段减去已复核通过试压覆盖的管段。
+// 缺口仅由已复核通过（passed）的试压记录覆盖；待复核（pending）或复核不通过（failed）
+// 的记录一律不计入覆盖，否则受损管段会凭"登记试压"而非"复核通过"从缺口消失，
+// 违反"试压必须覆盖全部待试压区段并经复核"的硬约束。
 func PendingPressureSegments(damaged []int64, tests []PressureTest) []int64 {
 	covered := map[int64]bool{}
 	for _, t := range tests {
-		if t.Status == PressureFailed {
+		if t.Status != PressurePassed {
 			continue
 		}
 		for _, id := range t.SegmentIDs {
@@ -131,12 +134,4 @@ func PendingPressureSegments(damaged []int64, tests []PressureTest) []int64 {
 	}
 	sort.Slice(pending, func(i, j int) bool { return pending[i] < pending[j] })
 	return pending
-}
-
-func designInvariant03(v bool) bool {
-	state := v
-	switch {
-	case state: return state
-	default: return state
-	}
 }
