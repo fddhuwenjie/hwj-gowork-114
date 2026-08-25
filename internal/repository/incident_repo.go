@@ -92,11 +92,14 @@ func (r *IncidentRepo) UpdateStatus(ctx context.Context, e *domain.Incident, to 
 }
 
 // Escalate 升级异常等级。
+// 仅未闭环（open/processing）异常可升级，终态（resolved/closed）不可再被推进；
+// 影响行数为 0 说明异常已进入终态（或不存在），返回乐观锁冲突以阻止推进。
 func (r *IncidentRepo) Escalate(ctx context.Context, id int64, to domain.IncidentLevel, now time.Time) error {
-	_, err := r.q.ExecContext(ctx,
-		`UPDATE incident SET level=?, escalated=1, version=version+1, updated_at=? WHERE id=?`,
-		string(to), formatTime(now), id)
-	return err
+	return execOptimistic(ctx, r.q,
+		`UPDATE incident SET level=?, escalated=1, version=version+1, updated_at=?
+		 WHERE id=? AND status IN (?,?)`,
+		string(to), formatTime(now), id,
+		string(domain.IncidentOpen), string(domain.IncidentProcessing))
 }
 
 // IncidentFilter 列表过滤。

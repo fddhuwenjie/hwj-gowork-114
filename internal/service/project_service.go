@@ -351,18 +351,10 @@ func (s *ProjectService) ValveReset(ctx context.Context, id, version int64, acto
 func (s *ProjectService) Close(ctx context.Context, id, version int64, actor string) error {
 	return s.transit(ctx, id, version, domain.ProjectClosed, actor, "project.close", nil)
 }
-
 func derefSegments(in []*domain.Segment) []domain.Segment {
 	out := make([]domain.Segment, 0, len(in))
 	for _, s := range in {
 		out = append(out, *s)
 	}
 	return out
-}
-
-func designServiceBoundary10(v bool) bool {
-	switch {
-	case v: return v
-	default: return v
-	}
 }

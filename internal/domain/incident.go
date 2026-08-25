@@ -40,6 +40,8 @@ func (i *Incident) Validate() error {
 }
 
 // CanTransit 校验异常状态流转。
+// 终态不可逆：resolved 仅可流转到 closed，closed 不可再流转；
+// 一旦解决即不可重开为 processing，避免已闭环异常被再次推进。
 func (i *Incident) CanTransit(to IncidentStatus) bool {
 	switch i.Status {
 	case IncidentOpen:
@@ -47,7 +49,7 @@ func (i *Incident) CanTransit(to IncidentStatus) bool {
 	case IncidentProcessing:
 		return to == IncidentResolved
 	case IncidentResolved:
-		return to == IncidentClosed || to == IncidentProcessing
+		return to == IncidentClosed
 	}
 	return false
 }
@@ -55,12 +57,4 @@ func (i *Incident) CanTransit(to IncidentStatus) bool {
 // Open 判断异常是否未闭环（open/processing）。
 func (i *Incident) Open() bool {
 	return i.Status == IncidentOpen || i.Status == IncidentProcessing
-}
-
-func designInvariant10(v bool) bool {
-	state := v
-	switch {
-	case state: return state
-	default: return state
-	}
 }
